@@ -37,9 +37,29 @@
   * `123` `{a: Int}` `Int[]` `[Int, String]`
   * `` type ItemTypeOf<T> = T match { List<?Item> => Item, U => fail(`{U} not supported`)} ``
   * `if T == Bool { T } else { U }`
-  * `T | U` `T & U`
+  * `T | U` `T & U` `~T`
+    * `~Object == !`
 * Type ⇔ Value
   * `typeof expr`
   * `let t: Type = valueof Type`
 * Std types
   * `Iterator<T>`
+
+
+## Effect
+
+```
+class @Console(value: String) <: @Effect;
+
+type Eff<E <: @Effect, T> = Generator<Yield=E, Break=Unit, Return=T>;
+
+let print(s: String)*: Eff<Console, Unit> = yield new @Console(s);
+
+let bind_handler<ET <: Eff<type @Es, type T>, @E <: @Es>(handler: @E => Unit, f: (..Args) => Eff<@Es, T>: (..Args) => Eff<@Es - @E, T> =
+  (..args) => ...;
+
+let hello(name: String)*:  = yield print(`Hello {name}!`);
+
+bind_handler((@Console(value)) => unsafe.println(value), hello)("Borlang")
+
+```
