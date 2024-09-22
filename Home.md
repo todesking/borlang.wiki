@@ -28,7 +28,7 @@
 * Type
   * `type T = Int`
   * `123` `{a: Int}` `Int[]` `[Int, String]`
-  * type ItemTypeOf<T> = T match { List<?Item> => Item, U => fail(`{U} not supported`)}
+  * `` type ItemTypeOf<T> = T match { List<?Item> => Item, U => fail(`{U} not supported`)} ``
 * Type ⇔ Value
   * `typeof expr`
   * `let t: Type = valueof Type`
