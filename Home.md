@@ -1,19 +1,30 @@
 # Features
 
-
 * Literals
   * `"abc"`
   * `` `x={expr}` `` `` sql`select * from users where id = {id}` ``
   * `1` `1.0`
+  * `{..o, a: 1, [e]: 99}`
+  * `[1, ..xs, 3]`
+  * `class A<T>(x: T, pub n: Int) <: Object { .f(x) = this.n + x;  }` `new A(123)`
+* Get/Set
+  * Index: `arr[0]` `arr[1] = 10` `arr[2] += 3`
+  * Property: `obj.key` `obj.[key]` `obj.key = v`
 * Binary operators
   * `a + b`
 * Unary operators
   * `-x`
 * Functions
-  * `(x1: T1, x2): (A => B) => expr`
-  * `(x, ..rest) => expr`
+  * `<T>(x1: T1, x2, ..rest): (A => B) => expr`
+* Apply
+  * `f(a, b, c)`
+  * this binding: `o[k](x)` `o.k(x)` `o ~> f()`
 * Let
-  * `let a = 1`
+  * `let a = 1`(shadows previous name)
+  * `let mut a =1`
+  * `let rec a = () => a`
+* Block
+  * `{ e1; e2 }`
 * Type ⇔ Value
   * `typeof expr`
   * `valueof Type`
