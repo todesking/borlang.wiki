@@ -25,6 +25,10 @@
   * `let rec a = () => a`
 * Block
   * `{ e1; e2 }`
+* Type
+  * `type T = Int`
+  * `123` `{a: Int}` `Int[]` `[Int, String]`
+  * type ItemTypeOf<T> = T match { List<?Item> => Item, U => fail(`{U} not supported`)}
 * Type ⇔ Value
   * `typeof expr`
-  * `valueof Type`
+  * `let t: Type = valueof Type`
