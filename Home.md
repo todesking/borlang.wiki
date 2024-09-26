@@ -18,10 +18,12 @@
   * `<T>(x1: T1, x2, ..rest): (A => B) => expr`
   * `()* => { yield expr; yield* expr; break expr; expr}`
   * `_ + 1`
-  * `_1 + _1
+  * `_1 + _1`
+  * `match { $PATTERN => expr }`
 * Apply
   * `f(a, b, c)`
   * this binding: `o[k](x)` `o.k(x)` `o |> f(x)`
+* Exceptions
 * Let
   * `let a = 1`(shadows previous name)
   * `let mut a =1`
