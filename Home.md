@@ -33,7 +33,7 @@ Borlangはその要求に応えるため、そのへんの言語にありがち�
 
 ## コマンド
 
-`borlang {path_to_module_root} [module.[target]]` で指定した関数を実行します。
+`borlang {path_to_module_root} [module.][target]` で指定した関数を実行します。
 `module`省略時には`main`モジュール、`target`省略時には`main`関数が使用されます。
 
 ```
@@ -44,10 +44,17 @@ pub fn main() {
 }
 ```
 
-
 ```shellsession
 $ borlang src command/main.main
 Hello
+```
+
+`borlang cli`でREPLが実行されます。`--path=path1,..`オプションでモジュールのルートパスを追加できます。
+
+```shellsession
+$ borlang cli
+> 1 + 1
+=> 2
 ```
 
 ## 機能
