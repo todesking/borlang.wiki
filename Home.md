@@ -31,9 +31,50 @@ Borlangはその要求に応えるため、そのへんの言語にありがち�
 * 文法はなるべく工夫せずにありがちなものを採用する。
 * 機能がたくさんあると偉い。
 
+## コマンド
+
+`borlang {path_to_module_root} [module.[target]]` で指定した関数を実行します。
+`module`省略時には`main`モジュール、`target`省略時には`main`関数が使用されます。
+
+```
+// src/command/main.borlang
+
+pub fn main() {
+  println("Hello");
+}
+```
+
+
+```shellsession
+$ borlang src command/main.main
+Hello
+```
+
 ## 機能
 
+### コメント
+
+`// comment` 形式のみ対応。
+
 ### モジュール
+
+1ファイルが1モジュールとして扱われます。
+
+```
+// m1/foo.borlang
+// module name: "m1/foo"
+
+pub val value = 1;
+```
+
+`import`式で他のモジュールを参照できます。
+
+```
+// m2/bar.borlang
+
+val {value} = import "m1/foo";
+```
+
 ### リテラル
 ### 変数
 ### 制御構造
@@ -41,6 +82,7 @@ Borlangはその要求に応えるため、そのへんの言語にありがち�
 #### `for`
 #### `match`
 ### 関数
+### アノテーション
 ### ジェネレータ
 ### クラス
 ### 例外
