@@ -71,7 +71,7 @@ $ borlang cli
 // m1/foo.borlang
 // module name: "m1/foo"
 
-pub val value = 1;
+pub let value = 1;
 ```
 
 `import`式で他のモジュールを参照できます。(モジュール名として指定できるのは文字列リテラルのみ)
@@ -79,7 +79,7 @@ pub val value = 1;
 ```
 // m2/bar.borlang
 
-val {value} = import "m1/foo";
+let {value} = import "m1/foo";
 ```
 
 ### リテラル
@@ -89,10 +89,17 @@ val {value} = import "m1/foo";
 * String: "foo"
 * Template: `` `foo ${x}` ``
 * Tagged template: `` sql`select * from users where id = ${id}` ``
-* Record: `{a: 1, [key]: value, key_and_value, ..other_record}`
-* Array: `[1, 2, ...another_array]`
+* Record: `{a: 1, [key]: value, key_and_value, mut mut_key: value, ..other_record}`
+* Array: `[1, 2, ...another_array]` `mut [1, 2, 3]`
 
 ### 変数
+```
+let x = 1;
+let mut y = [1, 2, 3];
+```
+
+C++でいうところの`cont &`と`& const`の区別をつけたい気がする。
+
 ### 制御構造
 #### `if`
 #### `for`
