@@ -86,24 +86,74 @@ let {value} = import "m1/foo";
 
 * Int: `1`
 * Double: `1.0`
-* String: "foo"
+* String: `"foo"`
 * Template: `` `foo ${x}` ``
 * Tagged template: `` sql`select * from users where id = ${id}` ``
-* Record: `{a: 1, [key]: value, key_and_value, mut mut_key: value, ..other_record}`
-* Array: `[1, 2, ...another_array]` `mut [1, 2, 3]`
+* Record: `{a: 1, [key]: value, key_and_value, ..other_record}`
+* Array: `[1, 2, ...another_array]`
 
-### 変数
+Record, Arrayについてはmutabilityの指定できてほしい気がする。
+
+### 変数束縛
 ```
 let x = 1;
 let mut y = [1, 2, 3];
 ```
+同じ名前を定義するとシャドウイングします。
 
 C++でいうところの`cont &`と`& const`の区別をつけたい気がする。
 
 ### 制御構造
 #### `if`
+
+```
+if(expr_cond) expr_th else expr_el;
+```
+
 #### `for`
+
+```
+for(let i = 0; i < N; i++) {
+}
+
+for(let x in EXPR) {
+}
+```
+`break`と`contine`が使えます。
+
 #### `match`
+
+```
+x match {
+  PATTERN => EXPR,
+}
+```
+
+`continue EXPR` できる。
+
+パターン:
+* 各種リテラル
+* 識別子: その名前でキャプチャされる
+* `_`: dont care
+* レコード
+  * `{key: PATTERN}`: Exactな形状でマッチ
+  * `{key: PATTERN, ..}`: 他のメンバを許す
+  * `{key: Some(_)@k, ..@rest}`: キャプチャ
+* `Some(n)` `None` `Foo{x: 1}` : Enum
+* `[1, 2, ..]`: Array
+
+```
+x match PATTERN; // booleanが得られる
+
+if(let PATTERN = EXPR) EXPR else EXPR;
+
+while(let PATTERN = EXPR) EXPR;
+
+let PATTERN = EXPR; // 必ず成功する場合のみ
+let PATTERN = EXPR else EXPR;
+```
+
+### ブロック
 ### 関数
 ### アノテーション
 ### ジェネレータ
