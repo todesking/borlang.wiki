@@ -110,7 +110,7 @@ C++でいうところの`cont &`と`& const`の区別をつけたい気がする
 if(expr_cond) expr_th else expr_el;
 ```
 
-#### `for`
+#### ループ
 
 ```
 for(let i = 0; i < N; i++) {
@@ -118,10 +118,14 @@ for(let i = 0; i < N; i++) {
 
 for(let x in EXPR) {
 }
+
+while(EXPR) {
+}
 ```
 `break`と`contine`が使えます。
 
-#### `match`
+
+#### パターンマッチ
 
 ```
 x match {
@@ -149,11 +153,21 @@ if(let PATTERN = EXPR) EXPR else EXPR;
 
 while(let PATTERN = EXPR) EXPR;
 
+for(let PATTERN in EXPR) EXPR;
+
 let PATTERN = EXPR; // 必ず成功する場合のみ
 let PATTERN = EXPR else EXPR;
 ```
 
 ### ブロック
+```
+{
+  EXPR;
+  EXPR;
+  EXPR // セミコロンをつけないEXPRが末尾だと、それがブロックの値となる
+}
+```
+
 ### 関数
 ### アノテーション
 ### ジェネレータ
