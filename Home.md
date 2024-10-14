@@ -74,7 +74,7 @@ $ borlang cli
 pub val value = 1;
 ```
 
-`import`式で他のモジュールを参照できます。
+`import`式で他のモジュールを参照できます。(モジュール名として指定できるのは文字列リテラルのみ)
 
 ```
 // m2/bar.borlang
@@ -83,6 +83,15 @@ val {value} = import "m1/foo";
 ```
 
 ### リテラル
+
+* Int: `1`
+* Double: `1.0`
+* String: "foo"
+* Template: `` `foo ${x}` ``
+* Tagged template: `` sql`select * from users where id = ${id}` ``
+* Record: `{a: 1, [key]: value, key_and_value, ..other_record}`
+* Array: `[1, 2, ...another_array]`
+
 ### 変数
 ### 制御構造
 #### `if`
