@@ -192,7 +192,27 @@ for(val i in range(10)) {
 ```
 
 ### クラス
+### インタフェース
+### 型クラス
 ### 例外
+
+`Exception`クラスを継承したものを`throw`できる。
+
+```
+enum ParseError in Exception {
+  // ...
+}
+fn parse(s: String): Expr throw ParseError {
+  if(s[0] != '!') throw ParseError.Foo();
+}
+
+fn main(): throw Exception {
+  val expr = parse(read_line()) catch {
+    case ParseError.Foo() => // ...
+  }
+}
+```
+
 ### レコード
 
 レコードリテラルで作れる値。`Record`のサブクラスになる。
