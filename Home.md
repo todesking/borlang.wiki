@@ -169,14 +169,78 @@ let PATTERN = EXPR else EXPR;
 ```
 
 ### 関数
+
+```
+fn f<T: TC>(arg: T, ..args: T[]): Int throw IOError perform IOEffect {
+  // ...
+}
+```
+
 ### アノテーション
 ### ジェネレータ
+
+```
+fn *range(n: Int): yield Int {
+  for(var i = 0; i < n; i++) {
+    yield i;
+  }
+}
+
+for(val i in range(10)) {
+ println(i);
+}
+```
+
 ### クラス
 ### 例外
 ### レコード
+
+レコードリテラルで作れる値。`Record`のサブクラスになる。
+
+```
+val r = {a: 1};
+
+r.a // 1
+
+val r = {..r, b: 2}; // r = {a: 1, b: 2}
+```
+
+### Newtype
+
+```
+type new Foo(String) {
+  // Foo(s)を呼べるのはメンバのみ
+  fn parse(s: String): Foo = Foo(s);
+}
+```
+
 ### Enum
+
+```
+// 1要素のenum
+enum Email(String);
+
+enum Option<T> {
+  case Some(T);
+  case None;
+}
+
+// これらの型がどうなるかはこれから考える
+val Some = Option.Some;
+val None = Option.None;
+
+// GADTs
+enum Expr<T> {
+  // 「なるべく既存の文法を使う」と言いつつ、extendsと書きたくないのでinにしてしまいました。
+  case Plus(Expr<Int>, Expr<Int>) in Self<Int>;
+  case Str(T) in Self<String>;
+  case Num(Int) in Self<Int>;
+}
+```
+
 ### エフェクト
 ### Async/Await
+### マクロ
 
 ## メモ欄
 
