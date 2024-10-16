@@ -192,8 +192,52 @@ for(val i in range(10)) {
 ```
 
 ### クラス
+
+```
+class A in B & C {
+  // primary constructor
+  this(val a: Int) {
+  }
+  this() { this(0) }
+  fn get_a(): Int = this.a;
+}
+
+val a = new A();
+```
+
 ### インタフェース
+
+```
+interface Foo {
+  fn foo(): Int;
+}
+
+class FooImpl in Object & Foo {
+  impl fn foo(): Int = 42;
+}
+```
+
 ### 型クラス
+
+インタフェースと相互運用可能な仕組みを入れたい。
+
+```
+type class ToString {
+  fn to_string(this): String;
+}
+
+enum Foo();
+impl ToString for Foo {
+  fn to_string(this): String { "Foo" }
+}
+
+// あっなんかだめな気がする、考え中
+type class Monad<M<_>> {
+  fn pure<T>(v: T): M<T>;
+  fn map<T, U>(this: M<T>, f: T -> U): M<U>;
+}
+```
+
 ### 例外
 
 `Exception`クラスを継承したものを`throw`できる。
