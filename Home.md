@@ -306,6 +306,10 @@ enum Expr<T> {
 
 `Effect<T>`クラスを継承したものを`perform`できる。
 
+関数は`perform`から最大1回復帰する。継続について考えたくないため。
+
+ハンドラ内でのエフェクトや例外は外側に飛ぶ。
+
 ```
 class Effect {
   type T;
