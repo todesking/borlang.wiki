@@ -303,6 +303,39 @@ enum Expr<T> {
 ```
 
 ### エフェクト
+
+`Effect<T>`クラスを継承したものを`perform`できる。
+
+```
+class Effect {
+  type T;
+}
+enum Console in Effect {
+  case ReadLine() { impl type T = String; }
+  case Write(String);
+}
+
+// path dependent typeが出てきてしまった……
+fn perform<E in Effect>(e: E): E.T;
+
+// {x in T | x not in U} を表す型演算が出てきてしまった……
+fn handle<E in Effect, HE in E, T>(h: HE => E.T, f: () => T perform E): T perform E ! HE;
+
+fn read_line(): String perform Console {
+  perform(ReadLine())
+}
+
+// whereが出てきてしまった……
+fn use_console<T, E>(f: () => T perform E): T perform E ! Console
+where E in Effect, Console in E
+{
+  handle(_ match {
+    Console.ReadLine() => internal.read_line(),
+    Console.Write(s) => internal.write(s),
+  }, () => { read_line() })
+}
+```
+
 ### Async/Await
 ### マクロ
 
