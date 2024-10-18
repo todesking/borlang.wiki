@@ -231,10 +231,21 @@ impl ToString for Foo {
   fn to_string(this): String { "Foo" }
 }
 
-// あっなんかだめな気がする、考え中
-type class Monad<M<_>> {
+type class Functor for M<_> {
   fn pure<T>(v: T): M<T>;
-  fn map<T, U>(this: M<T>, f: T -> U): M<U>;
+  fn fmap<T, U>(this: M<T>, f: T => U): M<U>;
+}
+
+impl <T> Functor for T[] {
+  fn pure(): Self = [];
+  fn map<U>(this, f: T => U): U[]  = ...;
+}
+
+val a = <Functor for Array>.pure<Int>();
+val foo = [1, 2, 3]~map(_ + 1);
+
+fn zerofill<F: Functor, X>(f: F<X>): F<Int> {
+  f.map(x => 0)
 }
 ```
 
