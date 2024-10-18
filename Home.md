@@ -353,6 +353,17 @@ where E in Effect, Console in E
 
 ### Async/Await
 ### マクロ
+###
+型
+* Literal types for Int/String
+* Union(`|`), Intersection(`&`)
+* Exclude(`T ! U`) ←マジで
+* Record
+  * `{key1: T1, key2: T2, ..T3, ..}`
+  * `{a: 1}`(`a: 1`のみ持つrecord)と `{a: 1, ..}`(少なくとも`a: 1`を持つrecord)は区別される。
+  * Subtype関係は `{a: 1, b: 1} <: {a: 1, ..} <: {..} <: {}`, `({} | {a: Int}) <: {a?: Int}` といった具合。
+    * 健全性のため、`{} <: {a?: Int}`だが、`{..} !<: {a?: Int}`になる。
+* Top(`Object`), Bottom(`Never`)
 
 ## メモ欄
 
