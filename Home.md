@@ -364,19 +364,12 @@ where E in Effect, Console in E
   * Subtype関係は `{a: 1, b: 1} <: {a: 1, ..} <: {..} <: {}`, `({} | {a: Int}) <: {a?: Int}` といった具合。
     * 健全性のため、`{} <: {a?: Int}`だが、`{..} !<: {a?: Int}`になる。
 * Top(`Object`), Bottom(`Never`)
-
+* `Fail<Payload>`: 評価中に出現するとコンパイルエラー。
+* Type fn
+  * `type fn ArgumentOf<X in AnyFunction> = X match { case (..args): _ => args}`
 ## メモ欄
 
 * Literals
-  * `"abc"`
-  * `` `x={expr}` `` `` sql`select * from users where id = {id}` ``
-  * `1` `1.0`
-  * `{..o, a: 1, [e]: 99}`
-  * `[1, ..xs, 3]`
-  * `class A<T>(x: T, pub n: Int) <: Object { .f(x) = this.n + x;  }` `new A(123)`
-* Get/Set
-  * Index: `arr[0]` `arr[1] = 10` `arr[2] += 3`
-  * Property: `obj.key` `obj.[key]` `obj.key = v`
 * Binary operators
   * `a + b`
 * Unary operators
