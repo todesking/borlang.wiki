@@ -359,8 +359,10 @@ where E in Effect, Console in E
 
 
 ### マクロ
-###
-型
+
+多段階計算に手を出さないことを当面の目標としたい(全然知らないので)
+
+### 型
 * Literal types for Int/String
 * Union(`|`), Intersection(`&`)
 * Exclude(`T ! U`) ←マジで
